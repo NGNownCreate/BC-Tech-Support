@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BC Details — Canara Bank BC Tech Support</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='profile.css') }}?v=6" />
+</head>
+<body>
+  <main class="page-wrap">
+    <div class="profile-card">
+      <div class="bank-ribbon"></div>
+      <div class="id-banner">
+        <div class="brand-row">
+          <div class="brand-logo">
+            <img src="{{ url_for('static', filename='magnot-logo.png') }}" alt="Magnot Consultancy Services Pvt. Ltd." />
+          </div>
+          <div>
+            <div class="bank-kicker">Magnot Consultancy Services • Canara Bank</div>
+            <h1>BC Agent Profile</h1>
+            <p class="subtitle">Fixed Point Business Correspondent • ID: {{ user.bc_number }}</p>
+          </div>
+        </div>
+        <button class="btn-logout" id="logoutBtn" type="button">Logout</button>
+      </div>
+
+      <div class="card-body">
+        <div class="section-label">Branch &amp; Agent Details</div>
+
+        <div class="details-grid">
+          <div class="detail-item detail-wide">
+            <div>
+              <span class="detail-label">Bank Name</span>
+              <div class="detail-value bank-highlight">{{ user.bank_name }}</div>
+            </div>
+            <span class="verified-pill">Active BC</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">Branch Name</span>
+            <span class="detail-value">{{ user.branch_name }}</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">Branch Code</span>
+            <span class="detail-value mono">{{ user.branch_code }}</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">Village Name</span>
+            <span class="detail-value">{{ user.village_name }}</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">District</span>
+            <span class="detail-value">{{ user.district }}</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">BC Name</span>
+            <span class="detail-value">{{ user.bc_name }}</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">BC Number</span>
+            <span class="detail-value mono">{{ user.bc_number }}</span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <a class="btn-continue" href="/">
+            Continue to BC Tech Support
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="sec-bar">
+        <span class="sec-dot"></span>
+        <span>Verified Session • Magnot Consultancy Services Pvt. Ltd.</span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      try {
+        await fetch("/api/auth/logout", { method: "POST" });
+      } finally {
+        window.location.href = "/login";
+      }
+    });
+  </script>
+</body>
+</html>

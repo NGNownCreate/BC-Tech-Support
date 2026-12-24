@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BC Tech Support — Canara Bank Support Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}?v=7" />
+</head>
+<body>
+  <div class="bank-ribbon"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">
+          <img src="{{ url_for('static', filename='magnot-logo.png') }}" alt="Magnot Consultancy Services Pvt. Ltd." />
+        </div>
+        <div>
+          <div class="brand-kicker">Magnot Consultancy Services • Canara Bank BC</div>
+          <h1 class="brand-title">BC Tech Support</h1>
+          <p class="brand-subtitle">Voice-Note Error Resolution &amp; Escalation Desk</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="lang-pills" role="group" aria-label="Output Language">
+          <button class="lang-pill active" data-lang="en">English</button>
+          <button class="lang-pill" data-lang="ta">தமிழ்</button>
+          <button class="lang-pill" data-lang="te">తెలుగు</button>
+          <button class="lang-pill" data-lang="hi">हिन्दी</button>
+        </div>
+
+        <div class="user-menu">
+          <a class="user-chip" href="/profile" title="View BC Details ({{ user.bc_number }})" style="text-decoration:none;">
+            <span class="user-avatar">{{ user.name[:1].upper() }}</span>
+            <span class="user-name">{{ user.name }}</span>
+          </a>
+          <button class="logout-btn" id="logoutBtn" type="button" title="Sign out">Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Input Card -->
+    <section class="card input-card">
+      <div class="section-kicker">Submit Error Query</div>
+      <div class="mode-tabs" role="tablist">
+        <button class="mode-tab active" data-mode="text" role="tab" aria-selected="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
+          Text Error
+        </button>
+        <button class="mode-tab" data-mode="voice" role="tab" aria-selected="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+          Voice Note
+        </button>
+        <button class="mode-tab" data-mode="screenshot" role="tab" aria-selected="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+          Screenshot
+        </button>
+      </div>
+
+      <!-- TEXT MODE -->
+      <div class="mode-panel active" id="panel-text">
+        <label class="field-label" for="errorInput">Type or paste the BC App error code or message</label>
+        <div class="text-input-wrap">
+          <textarea id="errorInput" rows="2" placeholder="Example: DB123, DB126, 78, Print Failed (100), WZ: Technical Error, 521..."></textarea>
+        </div>
+
+        <div class="quick-chips">
+          <span class="chips-label">Quick demo:</span>
+          <button class="chip" data-query="DB123">DB123</button>
+          <button class="chip" data-query="DB126">DB126</button>
+          <button class="chip" data-query="78: AEPS debit service disabled">78 AePS</button>
+          <button class="chip" data-query="Print Failed (100) Unable to connect">Print 100</button>
+          <button class="chip" data-query="Your agent ID is blocked due to inactivity">ID Blocked</button>
+          <button class="chip" data-query="Customer Re-KYC">Re-KYC</button>
+          <button class="chip" data-query="PMJDY RuPay Card flagging">PMJDY Card</button>
+          <button class="chip" data-query="Device Out-of-Compliance">Compliance</button>
+        </div>
+
+        <div class="action-row">
+          <button class="btn-primary" id="findTextBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            Find Solution &amp; Play Voice Note
+          </button>
+          <label class="autoplay-toggle">
+            <input type="checkbox" id="autoPlayCheck" checked />
+            <span>Auto-play voice note</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- VOICE NOTE MODE -->
+      <div class="mode-panel" id="panel-voice">
+        <div class="voice-input-grid">
+          <div class="record-box">
+            <button class="mic-circle" id="recordBtn" type="button" aria-label="Record voice note">
+              <svg id="micIcon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+            </button>
+            <div class="record-status" id="recordStatus">Tap to record your error voice note</div>
+            <div class="record-timer hidden" id="recordTimer">00:00</div>
+            <div class="voice-lang-row">
+              <label for="spokenLang">Spoken language:</label>
+              <select id="spokenLang">
+                <option value="auto">Auto detect</option>
+                <option value="en">English</option>
+                <option value="ta">Tamil (தமிழ்)</option>
+                <option value="te">Telugu (తెలుగు)</option>
+                <option value="hi">Hindi (हिन्दी)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="upload-box" id="audioDropZone">
+            <input type="file" id="audioFileInput" accept="audio/*,.mp3,.wav,.m4a,.ogg,.webm" hidden />
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+            <p class="upload-title">Or upload a voice note</p>
+            <p class="upload-hint">MP3, WAV, M4A, OGG, or WEBM</p>
+            <button class="btn-outline" id="chooseAudioBtn" type="button">Choose Audio File</button>
+          </div>
+        </div>
+
+        <div class="extracted-box hidden" id="voiceTranscriptBox">
+          <label class="field-label" for="voiceTranscriptInput">Heard from voice note (edit if needed):</label>
+          <div class="extracted-row">
+            <input type="text" id="voiceTranscriptInput" />
+            <button class="btn-primary btn-sm" id="rematchVoiceBtn" type="button">Match Again</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREENSHOT MODE -->
+      <div class="mode-panel" id="panel-screenshot">
+        <div class="dropzone" id="imageDropZone">
+          <input type="file" id="imageFileInput" accept="image/*" hidden />
+          <div id="dropPlaceholder">
+            <div class="drop-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+            </div>
+            <p class="upload-title">Drop error screenshot here, click to browse, or press <kbd>Ctrl+V</kbd></p>
+            <p class="upload-hint">PNG, JPG, JPEG, WEBP, or BMP • Reads text offline using Windows OCR</p>
+            <button class="btn-outline" id="chooseImageBtn" type="button">Choose Screenshot</button>
+          </div>
+          <div id="imagePreviewWrap" class="preview-wrap hidden">
+            <img id="imagePreview" alt="Uploaded screenshot preview" />
+            <div class="preview-actions">
+              <button class="btn-outline btn-sm" id="changeImageBtn" type="button">Change Image</button>
+              <button class="btn-primary btn-sm" id="scanImageBtn" type="button">Read &amp; Find Solution</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="extracted-box hidden" id="ocrResultBox">
+          <label class="field-label" for="ocrTextInput">Text read from screenshot (edit if needed):</label>
+          <div class="extracted-row">
+            <textarea id="ocrTextInput" rows="2"></textarea>
+            <button class="btn-primary btn-sm" id="rematchOcrBtn" type="button">Match Again</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="status-banner hidden" id="statusBanner"></div>
+    </section>
+
+    <!-- RESULT CARD -->
+    <section class="card result-card hidden" id="resultCard">
+      <div class="result-header">
+        <div class="result-meta">
+          <span class="badge badge-code" id="resCode">DB126</span>
+          <span class="badge badge-cat" id="resCategory">Application Related Errors</span>
+          <span class="badge badge-sl" id="resSlNo">Sl No 3</span>
+          <span class="badge badge-conf" id="resConfidence">99% Match</span>
+        </div>
+        <button class="btn-icon-text" id="copyBtn" type="button" title="Copy solution">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <span id="copyLabel">Copy</span>
+        </button>
+      </div>
+
+      <h2 class="result-title" id="resTitle">Already Device is assigned in given platform</h2>
+      <p class="result-official-error" id="resOfficialError"></p>
+
+      <!-- WhatsApp-style Voice Note Player -->
+      <div class="voice-note-player" id="voiceNotePlayer">
+        <audio id="audioEl" preload="auto"></audio>
+
+        <button class="vn-play-btn" id="vnPlayBtn" type="button" aria-label="Play voice note">
+          <svg id="vnPlayIcon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <svg id="vnPauseIcon" class="hidden" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+        </button>
+
+        <div class="vn-middle">
+          <div class="vn-wave" id="vnWave" role="slider" aria-label="Audio progress" tabindex="0"></div>
+          <div class="vn-times">
+            <span id="vnCurrent">0:00</span>
+            <span class="vn-voice-tag" id="vnVoiceTag">Generating voice note...</span>
+            <span id="vnDuration">0:00</span>
+          </div>
+        </div>
+
+        <div class="vn-actions">
+          <button class="vn-mini-btn" id="vnSpeedBtn" type="button" title="Playback speed">1×</button>
+          <button class="vn-mini-btn" id="vnReplayBtn" type="button" title="Replay voice note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+          <a class="vn-mini-btn vn-download" id="vnDownloadBtn" href="#" download title="Download MP3 voice note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Solution text -->
+      <div class="solution-box">
+        <div class="solution-label" id="solutionLangLabel">Solution (English)</div>
+        <div class="solution-text" id="resSolution"></div>
+      </div>
+
+      <details class="english-ref hidden" id="englishRefBox">
+        <summary>View original English PDF solution</summary>
+        <p id="resSolutionEn"></p>
+      </details>
+
+      <!-- Alternatives -->
+      <div class="alt-matches hidden" id="altMatchesBox">
+        <span class="chips-label">Other possible matches:</span>
+        <div class="alt-list" id="altMatchesList"></div>
+      </div>
+    </section>
+
+    <!-- No Match / Escalation Card -->
+    <section class="card nomatch-card hidden" id="noMatchCard">
+      <div class="result-header">
+        <div class="result-meta">
+          <span class="badge badge-escalate" id="escStatusBadge">Attempt 1 of 2 — Verify &amp; Retry</span>
+          <span class="badge badge-sl hidden" id="escTicketBadge">Ticket ESC-0001</span>
+        </div>
+      </div>
+
+      <h3 id="escTitle">Error Not Found — Please Verify Once Again</h3>
+      <p class="esc-query-line" id="escQueryLine"></p>
+
+      <!-- Escalation Voice Note Player -->
+      <div class="voice-note-player esc-player" id="escVoicePlayer">
+        <audio id="escAudioEl" preload="auto"></audio>
+
+        <button class="vn-play-btn" id="escPlayBtn" type="button" aria-label="Play escalation voice note">
+          <svg id="escPlayIcon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <svg id="escPauseIcon" class="hidden" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+        </button>
+
+        <div class="vn-middle">
+          <div class="vn-wave" id="escWave" role="slider" aria-label="Escalation audio progress" tabindex="0"></div>
+          <div class="vn-times">
+            <span id="escCurrent">0:00</span>
+            <span class="vn-voice-tag" id="escVoiceTag">Generating escalation voice note...</span>
+            <span id="escDuration">0:00</span>
+          </div>
+        </div>
+
+        <div class="vn-actions">
+          <button class="vn-mini-btn" id="escReplayBtn" type="button" title="Replay voice note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+          <a class="vn-mini-btn vn-download" id="escDownloadBtn" href="#" download title="Download MP3 voice note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="solution-box esc-msg-box">
+        <div class="solution-label" id="escLangLabel">Escalation Message (English)</div>
+        <div class="solution-text" id="noMatchMessage">As of now, I don't have the solution for this error. I will escalate this error to our team, and they will contact you shortly.</div>
+      </div>
+
+      <!-- Assigned Support Employee + Raise Token -> WhatsApp -->
+      <div class="support-emp-box hidden" id="supportEmpBox">
+        <div class="emp-header">Assigned Support Team Member</div>
+        <div class="emp-info">
+          <div class="emp-avatar" id="empAvatar">S</div>
+          <div class="emp-details">
+            <div class="emp-name" id="empName">Support Team Officer</div>
+            <div class="emp-role" id="empRole">BC Technical Support Executive</div>
+            <div class="emp-phone" id="empPhone">+91 90000 00000</div>
+          </div>
+        </div>
+
+        <button class="btn-raise-token" id="raiseTokenBtn" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span id="raiseTokenLabel">Raise Token</span>
+        </button>
+
+        <div class="token-confirm hidden" id="tokenConfirmBox">
+          <span id="tokenConfirmText">Token raised! Opening WhatsApp...</span>
+          <a class="wa-reopen-link" id="waReopenLink" href="#" target="_blank" rel="noopener">Open WhatsApp &rarr;</a>
+        </div>
+      </div>
+
+      <div class="alt-matches hidden" id="noMatchSugWrap">
+        <span class="chips-label">Did you mean one of these?</span>
+        <div class="alt-list" id="noMatchSuggestions"></div>
+      </div>
+    </section>
+
+    <!-- Simple Step-by-Step Guide (localized!) -->
+    <section class="card guide-card" id="guideCard">
+      <h2 class="guide-title" id="guideTitle">How to Use — Step by Step</h2>
+      <div class="guide-steps">
+        <div class="guide-step">
+          <div class="step-num">1</div>
+          <div>
+            <h3 id="gStep1Title">Select Language</h3>
+            <p id="gStep1Desc">Tap <strong>English</strong>, <strong>தமிழ்</strong>, <strong>తెలుగు</strong>, or <strong>हिन्दी</strong> at the top.</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="step-num">2</div>
+          <div>
+            <h3 id="gStep2Title">Enter Your Error</h3>
+            <p id="gStep2Desc">Type the error code, record/upload a <strong>Voice Note</strong>, or upload a <strong>Screenshot</strong>.</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="step-num">3</div>
+          <div>
+            <h3 id="gStep3Title">Listen &amp; Fix</h3>
+            <p id="gStep3Desc">Press <strong>Play</strong> to hear the voice-note solution (or download MP3) and follow the steps.</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="step-num">4</div>
+          <div>
+            <h3 id="gStep4Title">Not Identified?</h3>
+            <p id="gStep4Desc">Verify and retry once. If still not found on the 2nd try, it escalates to our support team with a ticket ID.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>BC Tech Support</strong> • Magnot Consultancy Services Pvt. Ltd. ({{ total_errors }} built-in solutions)</span>
+      <span>Phone (Wi-Fi): <code>http://{{ local_ip }}:5050</code> • WhatsApp Webhook: <code>/webhook</code></span>
+    </div>
+  </footer>
+
+  <script>
+    window.BC_USER = {{ user | tojson }};
+  </script>
+  <script src="{{ url_for('static', filename='app.js') }}?v=7"></script>
+</body>
+</html>

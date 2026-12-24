@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BC Login — Canara Bank BC Tech Support</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}?v=6" />
+</head>
+<body>
+  <main class="login-wrap">
+    <div class="login-card">
+      <div class="bank-ribbon"></div>
+      <div class="card-inner">
+        <div class="brand">
+          <img class="magnot-logo-img" src="{{ url_for('static', filename='magnot-logo.png') }}" alt="Magnot Consultancy Services Pvt. Ltd." />
+          <div class="bank-kicker">Magnot • Canara Bank BC Channel</div>
+          <h1>BC Tech Support</h1>
+          <p class="subtitle">Fixed Point Business Correspondent Login</p>
+        </div>
+
+        <div class="auth-alert hidden" id="authAlert" role="alert"></div>
+
+        <form id="loginForm" autocomplete="on">
+          <div class="field">
+            <label for="loginUserId">BC TID</label>
+            <input type="text" id="loginUserId" name="user_id" placeholder="Enter your BC TID" required autofocus />
+          </div>
+
+          <div class="field">
+            <label for="loginPassword">Password</label>
+            <div class="pw-wrap">
+              <input type="password" id="loginPassword" name="password" placeholder="Enter your password" required />
+              <button type="button" class="pw-toggle" id="pwToggle" aria-label="Show password">Show</button>
+            </div>
+            <div class="forgot-row">
+              <a class="forgot-link" href="/forgot-password">Forgot Password?</a>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-login" id="loginSubmitBtn">Login</button>
+        </form>
+
+        <p class="simple-note">
+          <strong>Security Note:</strong> Sign in using your assigned BC TID and password. Never share your password or OTP with anyone.
+        </p>
+      </div>
+      <div class="sec-bar">
+        <span class="sec-dot"></span>
+        <span>Magnot Consultancy Services Pvt. Ltd. • Secure Session</span>
+      </div>
+    </div>
+  </main>
+
+  <script src="{{ url_for('static', filename='auth.js') }}?v=5"></script>
+</body>
+</html>

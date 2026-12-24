@@ -1,0 +1,22 @@
+{
+  "default": {
+    "name": "NGN",
+    "role": "BC Technical Support Team",
+    "phone": "919121033006",
+    "display_phone": "+91 91210 33006"
+  },
+  "by_district": {
+    "salem": {
+      "name": "NGN",
+      "role": "BC Technical Support Team",
+      "phone": "919121033006",
+      "display_phone": "+91 91210 33006"
+    },
+    "chennai": {
+      "name": "NGN",
+      "role": "BC Technical Support Team",
+      "phone": "919121033006",
+      "display_phone": "+91 91210 33006"
+    }
+  }
+}

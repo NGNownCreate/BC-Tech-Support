@@ -1,0 +1,28 @@
+# Secrets & local runtime state (NEVER commit)
+.env
+.secret_key
+users.json
+whatsapp_sessions.json
+escalations.json
+
+# Generated caches & uploads
+__pycache__/
+*.py[cod]
+uploads/
+audio_cache/
+*.mp3
+*.ogg
+*.wav
+
+# Android build artifacts & signing keys
+*.apk
+*.keystore
+*.jks
+android/build/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
